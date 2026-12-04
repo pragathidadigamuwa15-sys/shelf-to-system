@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragathi Dadigamuwa · Shelf to System · Buying &amp; Merchandise Planning Portfolio</title>
+<meta name="description" content="Buying and merchandise planning portfolio: worked examples of promotions, shelf ranging, stock accuracy, supplier receiving and product data, rebuilt from real retail and apparel experience, plus a demand forecast and buy plan built from real retail data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EEE4; --card:#FFFDF8; --ink:#1D2822; --muted:#5C665F; --line:#D9D0BF;
+    --forest:#2F4A3A; --signal:#E2652E; --kraft:#C9A877; --ticket:#F6D34A; --ok:#2E7A4B; --pen:#1F4FA8;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+    --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+    background-image:radial-gradient(rgba(29,40,34,.035) 1px,transparent 1px);background-size:18px 18px}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:20;background:rgba(243,238,228,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;scrollbar-width:none}
+  .bar .wrap::-webkit-scrollbar{display:none}
+  .bar b{font-family:var(--serif);font-weight:700;white-space:nowrap}
+  .bar nav{display:flex;gap:4px;margin-left:auto}
+  .bar nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    padding:6px 10px;border-radius:4px;white-space:nowrap;color:var(--muted)}
+  .bar nav a:hover,.bar nav a.on{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  header.hero{padding:72px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:end}
+  .eyebrow{color:var(--signal);font-weight:600}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;margin:14px 0 18px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--forest);position:relative;z-index:0}
+  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--ticket);z-index:-1}
+  .lede{font-size:1.15rem;max-width:36em;color:#2c3731}
+  .who{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.95rem}
+  .who a{text-decoration:none;border-bottom:1px solid var(--kraft)}
+  .who a:hover{border-color:var(--signal)}
+  .readme{margin-top:22px;max-width:40em;border:1px dashed var(--forest);border-radius:6px;padding:10px 14px;font-size:.9rem;background:rgba(255,253,248,.7)}
+  .readme b{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);margin-right:6px}
+
+  /* hang tag */
+  .tag{position:relative;background:var(--kraft);color:#2a2116;border-radius:10px;padding:34px 26px 24px;
+    clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);box-shadow:0 10px 30px rgba(0,0,0,.12);transform:rotate(2deg)}
+  .tag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+  .tag h2{font-family:var(--serif);margin:14px 0 4px;font-size:1.35rem}
+  .tag dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:.9rem}
+  .tag dt{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;padding-top:3px}
+  .tag dd{margin:0;font-weight:500}
+  .barcode{height:34px;margin-top:18px;background:repeating-linear-gradient(90deg,#2a2116 0 2px,transparent 2px 4px,#2a2116 4px 5px,transparent 5px 8px,#2a2116 8px 11px,transparent 11px 12px)}
+
+  /* numbers */
+  .tally{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--ink);background:var(--card);margin:40px 0 0}
+  .tally div{padding:16px 14px;border-right:1px solid var(--line)}
+  .tally div:last-child{border-right:0}
+  .tally strong{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1.1}
+  .tally span{font-size:.8rem;color:var(--muted)}
+
+  /* sections */
+  section{padding:72px 0 24px;scroll-margin-top:60px}
+  .sec-head{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:start;margin-bottom:28px}
+  .num{font-family:var(--serif);font-size:4rem;line-height:.9;color:var(--signal)}
+  h2.t{font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .box .mono{color:var(--forest);display:block;margin-bottom:6px;font-weight:600}
+  .box ul{margin:0;padding-left:18px}
+  .box li{margin:3px 0}
+  .box.why{border-left:4px solid var(--signal)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chips span{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);padding:3px 8px;border-radius:999px}
+
+  /* exhibits */
+  .gallery{columns:3 300px;column-gap:16px;margin-top:22px}
+  figure{break-inside:avoid;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+  figure:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+  figure:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+  figcaption{padding:10px 12px 12px;font-size:.86rem;color:#33403a;border-top:1px solid var(--line)}
+  figcaption .mono{display:block;color:var(--signal);margin-bottom:3px;font-size:.68rem}
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:22px;align-items:start}
+  .feature figure{margin:0}
+  .quote{font-family:var(--mono);background:var(--ink);color:#F3EEE4;padding:14px 16px;border-radius:6px;font-size:.85rem;line-height:1.5}
+  .quote b{color:var(--ticket);font-weight:600}
+
+  .mock{background:#fff;padding:12px;font-size:12px;line-height:1.4;overflow-x:auto;color:var(--ink)}
+  .mhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font:500 10px/1.2 var(--mono);color:var(--muted);
+    padding-bottom:8px;margin-bottom:10px;border-bottom:1px dashed var(--line);white-space:nowrap}
+  .mhead .smp{color:var(--signal);border:1px solid var(--signal);padding:2px 5px;border-radius:2px;letter-spacing:.1em;font-weight:600}
+  .mt{width:100%;border-collapse:collapse;font:11px/1.35 var(--mono)}
+  .mt th{background:#EEE8DC;text-align:left;font-weight:600;padding:5px 6px;border:1px solid #E3DCCD;white-space:nowrap}
+  .mt td{padding:5px 6px;border:1px solid #EFE8DA;vertical-align:top}
+  .mt .r{text-align:right;white-space:nowrap}
+  .mt tr.hl td{background:#FFF5CF}
+  .mt tr.tot td{font-weight:600;background:#F7F3EA}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:var(--signal);font-weight:600}
+  .pen{font-family:var(--hand);color:var(--pen);font-size:1.35em;line-height:1}
+  .note-s{margin:8px 0 0;font-size:11px;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px}
+  .kv dt{font:600 10px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .kv dd{margin:0}
+
+  /* floor stack */
+  .stack{display:flex;flex-direction:column;align-items:center;padding:6px 0 0}
+  .stack .hdr{background:var(--forest);color:#fff;font:700 13px var(--serif);padding:6px 14px;border-radius:3px;text-align:center;margin-bottom:6px;box-shadow:0 3px 0 #1b2d22}
+  .stack .hdr small{display:block;font:500 9px var(--mono);letter-spacing:.08em;opacity:.8}
+  .cases{display:grid;grid-template-columns:repeat(6,38px);gap:2px}
+  .cases i{display:block;height:24px;background:#5b86b0;border:1px solid #3f6489;font:600 6.5px/22px var(--mono);color:#e8f0f8;text-align:center;font-style:normal}
+  .cases i:nth-child(odd){background:#6a93ba}
+  .stack .tk{margin-top:-30px;position:relative;background:var(--ticket);border:2px solid #c9a512;padding:3px 9px;font:700 15px var(--serif);text-align:center;transform:rotate(-2deg)}
+  .stack .tk small{display:block;font:600 8px var(--mono);letter-spacing:.06em}
+  .stack .floor{width:250px;height:6px;background:#bfb39d;margin-top:2px;border-radius:2px}
+  .callouts{margin:10px 0 0;padding:0;list-style:none;font-size:11px}
+  .callouts li{padding:3px 0 3px 18px;position:relative}
+  .callouts li::before{content:attr(data-n);position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:var(--signal);color:#fff;font:700 8px/13px var(--mono);text-align:center}
+
+  /* planogram */
+  .bay{background:#F1ECE2;border:6px solid #8C6A43;border-top-width:10px;padding:4px 6px}
+  .shelf{display:flex;align-items:flex-end;gap:2px;height:52px;border-bottom:5px solid #A88458}
+  .shelf+.tix{margin-bottom:6px}
+  .fc{flex:1 1 0;min-width:8px;border-radius:5px 5px 1px 1px}
+  .tix{display:flex;gap:2px;background:#e9e2d2;padding:2px 0}
+  .tix span{min-width:0;background:#fff;border:1px solid #cfc6b4;font:600 7.5px/1.2 var(--mono);padding:2px 1px;text-align:center;white-space:nowrap;overflow:hidden}
+  .tix span.deal{background:var(--ticket);border-color:#c9a512}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:10px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+  /* fifo */
+  .fifo{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:11px}
+  .fifo .row{display:flex;gap:3px}
+  .fifo .row b{flex:1;padding:6px 2px;border-radius:3px;font:600 9px var(--mono);text-align:center;color:#fff}
+  .old{background:#B8562A}.new{background:#3E6B52}
+  .arrow{grid-column:2;text-align:center;font:600 10px var(--mono);color:var(--muted)}
+
+  /* community post */
+  .post .who2{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .av{width:28px;height:28px;border-radius:50%;background:var(--forest);color:#fff;font:600 11px/28px var(--mono);text-align:center;flex:0 0 auto}
+  .post .who2 b{display:block;font-size:12px}
+  .post .who2 small{color:var(--muted);font-size:10px}
+  .disp{background:linear-gradient(#F4EEE2,#E4D8C2);border-radius:4px;padding:8px 10px 0;margin:8px 0}
+  .disp .sign{background:var(--forest);color:#F6D34A;text-align:center;font:600 10px var(--mono);letter-spacing:.08em;padding:5px;border-radius:2px;margin-bottom:6px}
+  .tier{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:46px;border-bottom:5px solid #8C6A43;margin:0 auto 4px}
+  .tier:nth-child(2){width:92%}.tier:nth-child(3){width:100%}.tier:nth-child(4){width:100%;border-bottom-width:8px}
+  .btl{width:11px;border-radius:5px 5px 2px 2px;position:relative}
+  .btl::before{content:"";position:absolute;top:-7px;left:3.5px;width:4px;height:8px;background:inherit;border-radius:1px}
+  .box3{width:18px;border-radius:1px}
+  .react{display:flex;gap:12px;font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+
+  /* email */
+  .email .hdr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .email .hdr span{color:var(--muted);font-family:var(--mono);font-size:10px}
+  .email p{margin:0 0 6px;font-size:12px}
+
+  /* packing slip */
+  .slip{background:#FBF8F1;border:1px solid #E5DECF;padding:10px;font-family:var(--mono);font-size:10.5px;position:relative}
+  .slip .top{display:flex;justify-content:space-between;margin-bottom:8px;font-size:10px}
+  .slip .top b{font-size:12px}
+  .slip td.t{font-family:var(--hand);color:var(--pen);font-size:17px;line-height:.8;text-align:center}
+  .slip .sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+  .slip .stamp2{border:2px solid var(--pen);color:var(--pen);font:700 11px var(--mono);letter-spacing:.14em;padding:3px 8px;transform:rotate(-6deg)}
+  .circ{border:2px solid var(--pen);border-radius:50%;padding:0 5px;font-family:var(--hand);color:var(--pen);font-size:15px}
+
+  /* checklist grid */
+  .grid7 td.c{text-align:center;font-family:var(--hand);color:var(--pen);font-size:16px;line-height:.9}
+  .grid7 td.off{background:#F4F0E8;color:#b0a894;text-align:center}
+
+  /* bars */
+  .bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding:0 6px;border-bottom:1px solid var(--ink);border-left:1px solid var(--ink)}
+  .bars div{flex:1;background:var(--forest);border-radius:2px 2px 0 0;position:relative}
+  .bars div:first-child{background:var(--signal)}
+  .bars div span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font:500 9px var(--mono);color:var(--muted)}
+  .bars-wrap{padding:0 0 22px}
+  .steps{margin:10px 0 0;padding-left:16px;font-size:11px}
+  .steps li{margin:2px 0}
+
+  /* gantt */
+  .gantt{display:grid;grid-template-columns:96px repeat(16,1fr);gap:2px 0;font:10px/1.2 var(--mono);align-items:center}
+  .gantt .lbl{padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gantt .wk{text-align:center;color:var(--muted);font-size:8px}
+  .gantt .b{height:12px;background:var(--forest);border-radius:2px}
+  .gantt .b.late{background:var(--signal)}
+  .gantt .b.done{background:#8FA898}
+
+  /* style card */
+  .sc{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}
+  .sketch{background:#F6F2EA;border:1px solid var(--line);border-radius:4px;height:96px;display:flex;align-items:center;justify-content:center}
+  .swatches{display:flex;gap:4px;margin-top:8px}
+  .swatches i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+  .flow span{background:var(--forest);color:#fff;padding:8px 12px;border-radius:4px;font-size:.85rem;font-weight:500}
+  .flow em{font-style:normal;color:var(--signal);font-weight:700}
+
+  /* forecast project */
+  .tally.t4{grid-template-columns:repeat(4,1fr);margin:22px 0 0}
+  .fig-img{padding:8px}
+  .fig-img img{display:block;width:100%;height:auto;border-radius:3px}
+  .lb .panel .fig-img img{width:100%}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .cta{display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    padding:10px 14px;border-radius:4px;background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+  .cta.alt{background:var(--card);color:var(--ink)}
+  .cta:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+  @media (max-width:900px){.tally.t4{grid-template-columns:repeat(2,1fr)}.tally.t4 div:nth-child(2){border-right:0}.tally.t4 div:nth-child(-n+2){border-bottom:1px solid var(--line)}.tally.t4 div:nth-child(3){border-right:1px solid var(--line);border-bottom:0}}
+  /* mapping table */
+  table.map{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--ink);margin-top:22px;font-size:.93rem}
+  .map th,.map td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .map th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper)}
+  .map td a{color:var(--forest);font-weight:600}
+  .map tr:last-child td{border-bottom:0}
+
+  footer{margin:80px 0 0;background:var(--ink);color:var(--paper);padding:56px 0}
+  footer h2{font-family:var(--serif);font-size:2.2rem;margin:0 0 10px}
+  footer a{color:var(--ticket)}
+  .note{font-size:.82rem;color:#b9c2bc;margin-top:28px;max-width:60em}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(15,20,17,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:50;padding:56px 18px 18px}
+  .lb.open{display:flex}
+  .lb .panel{background:#fff;border-radius:6px;width:min(860px,94vw);max-height:78vh;overflow:auto}
+  .lb .panel .mock{font-size:14px;padding:20px}
+  .lb .panel .mt{font-size:13px}
+  .lb>p{color:#eee;font-size:.9rem;margin:0;text-align:center;max-width:60em}
+  .lb button{position:absolute;top:14px;right:18px;background:none;border:1px solid #888;color:#fff;font:600 .8rem var(--mono);padding:6px 10px;cursor:pointer;border-radius:4px}
+
+  @media (max-width:900px){
+    .hero-grid,.split,.feature{grid-template-columns:1fr}
+    .tally{grid-template-columns:repeat(3,1fr)}
+    .tally div:nth-child(3){border-right:0}
+    .tally div:nth-child(-n+3){border-bottom:1px solid var(--line)}
+    .sec-head{grid-template-columns:1fr;gap:6px}
+    .num{font-size:3rem}
+    .tag{transform:none;max-width:420px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media print{.bar,.lb{display:none}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <b>Shelf to System</b>
+  <nav aria-label="Sections">
+    <a href="#promotions">01 Promotions</a>
+    <a href="#range">02 On shelf</a>
+    <a href="#stock">03 Stock</a>
+    <a href="#suppliers">04 Suppliers</a>
+    <a href="#product">05 Product data</a>
+    <a href="#forecast">06 Forecast</a>
+    <a href="#fit">07 Role fit</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="mono eyebrow">Buying &amp; merchandise planning portfolio · real experience, worked examples</span>
+      <h1>From the shelf<br>to the <em>system</em>.</h1>
+      <p class="lede">Buyers and Merchandise Planners build the plan, but it only works if it shows up correctly on the shelf, in the stock file and on the supplier's invoice. This page walks through that work using examples rebuilt from tasks I did every week: running promotions and stock accuracy in a New Zealand retail store, and product data and supplier coordination in apparel development.</p>
+      <p class="readme"><b>How to read this</b>Exhibits in sections 01–05 are hypothetical recreations. The tasks, checks and formats are the ones I actually used; the product names, prices, quantities and document numbers are invented, so no confidential employer, customer or supplier information is shown. Section 06 is different: an independent project built on real public retail data.</p>
+      <div class="who">
+        <span>Auckland, NZ</span>
+        <a href="mailto:pragathidadigamuwa15@gmail.com">pragathidadigamuwa15@gmail.com</a>
+        <a href="tel:+64225446236">+64 22 544 6236</a>
+        <a href="https://www.linkedin.com/in/pragathi-dadigamuwa" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://pragathidadigamuwa15-sys.github.io/buyer-portfolio/" target="_blank" rel="noopener">Procurement work samples</a>
+      </div>
+    </div>
+    <aside class="tag" aria-label="Candidate summary">
+      <span class="mono">Style no. PD-2026 · Buyer / Merchandise Planner</span>
+      <h2>Pragathi Dadigamuwa</h2>
+      <dl>
+        <dt>Retail</dt><dd>Duty Manager, Big Barrel (2026)</dd>
+        <dt>Product</dt><dd>Product Development Merchandiser, Brandix (2023–25)</dd>
+        <dt>Study</dt><dd>Master of Digital Business, EIT · BMgt (Hons) Retail Marketing, First Class</dd>
+        <dt>Tools</dt><dd>Advanced Excel · Power Query · PLM · POSperfect · nopCommerce</dd>
+        <dt>Training</dt><dd>SAP Learning badge: SAP S/4HANA Sourcing &amp; Procurement – Innovations (Dec 2026) · <a href="https://badger.learning.sap.com/verify/xolec-sebyk-tohid-kados-sekih" target="_blank" rel="noopener">Verify</a></dd>
+        <dt>Status</dt><dd>Open work visa to Oct 2029 · available now</dd>
+      </dl>
+      <div class="barcode" aria-hidden="true"></div>
+    </aside>
+  </div>
+
+  <div class="tally" role="list">
+    <div role="listitem"><strong>200+</strong><span>product lines stocktaken</span></div>
+    <div role="listitem"><strong>1,000+</strong><span>online orders tracked to dispatch</span></div>
+    <div role="listitem"><strong>5+</strong><span>supplier reps worked with</span></div>
+    <div role="listitem"><strong>30+</strong><span>apparel styles taken sample to delivery</span></div>
+    <div role="listitem"><strong>10+</strong><span>trim and packaging suppliers managed</span></div>
+    <div role="listitem"><strong>10,000+</strong><span>units in production orders supported</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- 01 PROMOTIONS -->
+<section id="promotions">
+  <div class="sec-head">
+    <div class="num">01</div>
+    <div>
+      <span class="mono" style="color:var(--muted)">Big Barrel · Taradale, Napier · 2026</span>
+      <h2 class="t">Promotions and category activity, executed in store</h2>
+      <p>Supplier promotions only earn their money if they land properly: right stock, right tickets, right place, on the right day. I set up and kept these running, working with supplier reps and the visual merchandising team.</p>
+      <div class="split">
+        <div class="box"><span class="mono">What I did</span>
+          <ul>
+            <li>Built themed floor stacks and feature displays for supplier promotions</li>
+            <li>Applied supplier neck tags and competition cards across every variant in range</li>
+            <li>Checked each week's promotion list against shelf tickets and mix-'n-match combos</li>
+            <li>Supported new product launches with supplier reps, and shared finished displays to the company's internal promotions community</li>
+          </ul></div>
+        <div class="box why"><span class="mono">Why it matters for Buying &amp; Planning</span>
+          Buyers agree promotions with suppliers weeks in advance, and planners make sure the stock is there to support them. I've been the person making sure what was negotiated is what the customer actually sees, so I know what a deal needs to land well in store.</div>
+      </div>
+      <div class="chips"><span>Promotions</span><span>Category activities</span><span>Supplier relationships</span><span>Visual merchandising</span></div>
+    </div>
+  </div>
+
+  <div class="gallery">
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Floor stack plan · RTD aisle end</span><span class="smp">SAMPLE</span></div>
+        <div class="stack">
+          <div class="hdr"><small>SUPPLIER COMPETITION</small>Win a trip for two</div>
+          <div class="cases"><i>LEMON</i><i>LEMON</i><i>LEMON</i><i>RASPB</i><i>RASPB</i><i>RASPB</i><i>LEMON</i><i>LEMON</i><i>LEMON</i><i>RASPB</i><i>RASPB</i><i>RASPB</i><i>LEMON</i><i>LEMON</i><i>LEMON</i><i>RASPB</i><i>RASPB</i><i>RASPB</i><i>LEMON</i><i>LEMON</i><i>LEMON</i><i>RASPB</i><i>RASPB</i><i>RASPB</i></div>
+          <div class="tk"><small>MONTH-LONG DEAL</small>$24.99</div>
+          <div class="floor"></div>
+        </div>
+        <ul class="callouts">
+          <li data-n="1">Header card above eye line, facing the entry aisle</li>
+          <li data-n="2">48 cases, two flavours blocked side by side, labels out</li>
+          <li data-n="3">Deal ticket checked against promo line 207 before opening</li>
+        </ul>
+      </div>
+      <figcaption><span class="mono">Floor stack · RTD</span>How I'd lay out a month-long premix deal next to a supplier competition: what goes where, and what gets checked before the store opens.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Promo_Check_Wk4.xlsx</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Line</th><th>Product</th><th class="r">Deal</th><th>Ticket</th><th>Combo</th></tr>
+          <tr><td>207</td><td>Swell Vodka Premix 10pk</td><td class="r">$24.99</td><td class="ok">✓</td><td>–</td></tr>
+          <tr><td>208</td><td>Harbour Bourbon &amp; Cola 18pk</td><td class="r">$44.99</td><td class="ok">✓</td><td>–</td></tr>
+          <tr class="hl"><td>209</td><td>Kōwhai Dry Gin 1L</td><td class="r">$54.99</td><td class="bad">✗</td><td>–</td></tr>
+          <tr><td>210</td><td>Bay Estate wines 750ml</td><td class="r">2 for $25</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+          <tr><td>211</td><td>Ridgeline Single Malt</td><td class="r">$69.99</td><td class="ok">✓</td><td>–</td></tr>
+          <tr><td>212</td><td>Gift pack range</td><td class="r">Sel. stores</td><td colspan="2">N/A here</td></tr>
+        </table>
+        <p class="note-s"><b class="bad">209:</b> shelf still on everyday price. Reprinted and swapped 9:40am, noted for the next duty manager.</p>
+      </div>
+      <figcaption><span class="mono">Promo list · Week 4</span>My weekly check: every promo line against the shelf ticket, the mix-'n-match combo in the POS, and "selected stores only" exclusions.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Neck-tag coverage · competition</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Variant</th><th class="r">Facings</th><th>Tagged</th></tr>
+          <tr><td>Harbour Bourbon Original</td><td class="r">6</td><td class="ok">✓ all</td></tr>
+          <tr><td>Harbour Honey</td><td class="r">3</td><td class="ok">✓ all</td></tr>
+          <tr><td>Harbour Black Cherry</td><td class="r">3</td><td class="ok">✓ all</td></tr>
+          <tr class="hl"><td>Harbour Pineapple</td><td class="r">2</td><td class="bad">Re-tag after refill</td></tr>
+          <tr><td>Bay Estate Sauv Blanc</td><td class="r">4</td><td class="ok">✓ all</td></tr>
+          <tr class="hl"><td>Bay Estate Merlot</td><td class="r">3</td><td class="bad">Tags short 6</td></tr>
+        </table>
+        <p class="note-s">Short tags requested from the rep on their next call. Refilled stock checked for tags at every restock.</p>
+      </div>
+      <figcaption><span class="mono">Supplier promo · Neck tags</span>Tags go on every variant in the range, not just the hero line, and stay on after restocking.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock post">
+        <div class="mhead"><span>Internal community · In-store promotions</span><span class="smp">SAMPLE</span></div>
+        <div class="who2"><div class="av">PD</div><div><b>Pragathi D · Duty Manager, Taradale</b><small>Posted to In-store Promotions</small></div></div>
+        <p style="margin:0;font-size:12px">New display up for the month: International Spirits &amp; Wines. Whisky gift boxes on the top tier, mailer lines at hand height, wine at the base with the deal tickets facing the till queue.</p>
+        <div class="disp" aria-hidden="true"><div class="sign">INTERNATIONAL SPIRITS &amp; WINES</div><div class="tier"><span class="box3" style="background:#A0612A;height:34px"></span><span class="box3" style="background:#C9A877;height:38px"></span><span class="box3" style="background:#3E6B52;height:34px"></span><span class="box3" style="background:#2F4A3A;height:38px"></span><span class="box3" style="background:#1D2822;height:34px"></span><span class="box3" style="background:#7A4A22;height:38px"></span><span class="box3" style="background:#5B2A3A;height:34px"></span></div><div class="tier"><span class="btl" style="background:#2F4A3A;height:36px"></span><span class="btl" style="background:#1D2822;height:26px"></span><span class="btl" style="background:#7A4A22;height:31px"></span><span class="btl" style="background:#5B2A3A;height:36px"></span><span class="btl" style="background:#8C3B2A;height:26px"></span><span class="btl" style="background:#A0612A;height:31px"></span><span class="btl" style="background:#C9A877;height:36px"></span><span class="btl" style="background:#3E6B52;height:26px"></span><span class="btl" style="background:#2F4A3A;height:31px"></span><span class="btl" style="background:#1D2822;height:36px"></span><span class="btl" style="background:#7A4A22;height:26px"></span></div><div class="tier"><span class="btl" style="background:#1D2822;height:36px"></span><span class="btl" style="background:#7A4A22;height:26px"></span><span class="btl" style="background:#5B2A3A;height:31px"></span><span class="btl" style="background:#8C3B2A;height:36px"></span><span class="btl" style="background:#A0612A;height:26px"></span><span class="btl" style="background:#C9A877;height:31px"></span><span class="btl" style="background:#3E6B52;height:36px"></span><span class="btl" style="background:#2F4A3A;height:26px"></span><span class="btl" style="background:#1D2822;height:31px"></span><span class="btl" style="background:#7A4A22;height:36px"></span><span class="btl" style="background:#5B2A3A;height:26px"></span><span class="btl" style="background:#8C3B2A;height:31px"></span><span class="btl" style="background:#A0612A;height:36px"></span><span class="btl" style="background:#C9A877;height:26px"></span></div></div>
+        <div class="react"><span>👍 Like</span><span>💬 Comment</span><span>Shared with store network</span></div>
+      </div>
+      <figcaption><span class="mono">Feature display</span>Monthly theme displays, built and shared to the company's internal promotions community so other stores could copy the layout.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>New flavour launch · with supplier rep</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Step</th><th>Owner</th><th>Done</th></tr>
+          <tr><td>New SKU set up in POS, price checked</td><td>Admin / me</td><td class="ok">✓ Mon</td></tr>
+          <tr><td>Launch stock received against invoice</td><td>Me</td><td class="ok">✓ Tue</td></tr>
+          <tr><td>POS material and samples from rep</td><td>Rep</td><td class="ok">✓ Tue</td></tr>
+          <tr><td>Display built, tickets on</td><td>Me</td><td class="ok">✓ Wed</td></tr>
+          <tr><td>Photo posted to community</td><td>Me</td><td class="ok">✓ Wed</td></tr>
+          <tr class="hl"><td>Reorder qty agreed after week 2 sales</td><td>Store mgr</td><td>Wk 2</td></tr>
+        </table>
+      </div>
+      <figcaption><span class="mono">New product launch</span>The run-sheet for getting a new RTD flavour from delivery to display in one week, alongside the supplier rep.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Mailer vs shelf vs POS</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Mailer line</th><th class="r">Mailer</th><th class="r">Shelf</th><th class="r">POS</th><th>Check</th></tr>
+          <tr><td>Ridgeline 12yo gift box</td><td class="r">$79.99</td><td class="r">$79.99</td><td class="r">$79.99</td><td class="ok">✓</td></tr>
+          <tr class="hl"><td>Kōwhai Gin gift pack</td><td class="r">$59.99</td><td class="r">$59.99</td><td class="r">$64.99</td><td class="bad">✗</td></tr>
+          <tr><td>Harbour Bourbon 1L</td><td class="r">$49.99</td><td class="r">$49.99</td><td class="r">$49.99</td><td class="ok">✓</td></tr>
+        </table>
+        <p class="note-s"><b class="bad">POS mismatch</b> raised with head office before the mailer went live, so customers weren't overcharged at the till.</p>
+      </div>
+      <figcaption><span class="mono">Mailer support</span>Three prices that should agree: what the mailer promises, what the shelf ticket says, and what the till charges.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- 02 RANGE ON SHELF -->
+<section id="range">
+  <div class="sec-head">
+    <div class="num">02</div>
+    <div>
+      <span class="mono" style="color:var(--muted)">Big Barrel · shelf standards</span>
+      <h2 class="t">The range, on shelf and correctly priced</h2>
+      <p>Every bay blocked by brand and variant, faced up, and carrying a ticket that matches the system price. Small details, but they decide whether a range sells.</p>
+      <div class="split">
+        <div class="box"><span class="mono">What I did</span>
+          <ul>
+            <li>Blocked facings by brand, sub-brand and size</li>
+            <li>Kept every product on a matching shelf ticket, swapping everyday and deal pricing as promotions changed</li>
+            <li>Restocked through the day, rotating stock first in, first out</li>
+          </ul></div>
+        <div class="box why"><span class="mono">Why it matters for Buying &amp; Planning</span>
+          Accurate product information and pricing protect both margin and customer trust. I've seen in store what happens when the ticket and the system disagree.</div>
+      </div>
+      <div class="chips"><span>Product information</span><span>Pricing accuracy</span><span>Range presentation</span><span>Attention to detail</span></div>
+    </div>
+  </div>
+  <div class="gallery">
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Bay 7 · brown spirits · front view</span><span class="smp">SAMPLE</span></div>
+        <div class="bay" aria-label="Planogram of a spirits bay"><div class="shelf"><span class="fc" style="background:#B07A3E;height:34px"></span><span class="fc" style="background:#B07A3E;height:34px"></span><span class="fc" style="background:#B07A3E;height:34px"></span><span class="fc" style="background:#B07A3E;height:34px"></span><span class="fc" style="background:#7A4A22;height:34px"></span><span class="fc" style="background:#7A4A22;height:34px"></span><span class="fc" style="background:#7A4A22;height:34px"></span></div><div class="tix"><span class="" style="flex:4 4 0">$69.99</span><span class="" style="flex:3 3 0">$89.99</span></div><div class="shelf"><span class="fc" style="background:#C2552B;height:40px"></span><span class="fc" style="background:#C2552B;height:40px"></span><span class="fc" style="background:#C2552B;height:40px"></span><span class="fc" style="background:#C2552B;height:40px"></span><span class="fc" style="background:#E09A3E;height:40px"></span><span class="fc" style="background:#E09A3E;height:40px"></span><span class="fc" style="background:#5B2A3A;height:40px"></span><span class="fc" style="background:#5B2A3A;height:40px"></span></div><div class="tix"><span class="deal" style="flex:4 4 0">$49.99</span><span class="" style="flex:2 2 0">$44.99</span><span class="" style="flex:2 2 0">$44.99</span></div><div class="shelf"><span class="fc" style="background:#2F4A3A;height:40px"></span><span class="fc" style="background:#2F4A3A;height:40px"></span><span class="fc" style="background:#2F4A3A;height:40px"></span><span class="fc" style="background:#C77F95;height:40px"></span><span class="fc" style="background:#C77F95;height:40px"></span><span class="fc" style="background:#C77F95;height:40px"></span></div><div class="tix"><span class="deal" style="flex:3 3 0">$54.99</span><span class="" style="flex:3 3 0">$59.99</span></div></div><div class="legend"><span><i style="background:#B07A3E"></i>Ridgeline</span><span><i style="background:#7A4A22"></i>Ridgeline 12yo</span><span><i style="background:#C2552B"></i>Harbour</span><span><i style="background:#E09A3E"></i>Harbour Honey</span><span><i style="background:#5B2A3A"></i>Harbour Black Cherry</span><span><i style="background:#2F4A3A"></i>Kōwhai Gin</span><span><i style="background:#C77F95"></i>Kōwhai Pink</span></div>
+      </div>
+      <figcaption><span class="mono">Brand block</span>One bay, blocked by brand then variant, with a ticket under every facing. Yellow tickets are this week's deals.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Ticket_Audit_Bay7.xlsx</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>SKU</th><th>Item</th><th class="r">Ticket</th><th class="r">System</th><th>Action</th></tr>
+          <tr><td>300045</td><td>Ridgeline Single Malt 700ml</td><td class="r">$69.99</td><td class="r">$69.99</td><td class="ok">OK</td></tr>
+          <tr class="hl"><td>300046</td><td>Ridgeline 12yo 700ml</td><td class="r">$84.99</td><td class="r">$89.99</td><td class="bad">Reprint</td></tr>
+          <tr><td>200101</td><td>Harbour Bourbon 1L</td><td class="r">$49.99</td><td class="r">$49.99</td><td class="ok">OK</td></tr>
+          <tr><td>200104</td><td>Harbour Honey 700ml</td><td class="r">$44.99</td><td class="r">$44.99</td><td class="ok">OK</td></tr>
+          <tr class="hl"><td>200107</td><td>Harbour Black Cherry</td><td class="r">–</td><td class="r">$44.99</td><td class="bad">No ticket</td></tr>
+        </table>
+        <p class="note-s">2 of 18 facings fixed. Old tickets removed, not covered over.</p>
+      </div>
+      <figcaption><span class="mono">Ticket audit</span>Walking a bay with the system price list: anything that doesn't match gets reprinted the same shift.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Deal changeover log</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>When</th><th>Change</th><th class="r">Tickets</th><th>Init.</th></tr>
+          <tr><td>Sun close</td><td>Week 3 deals off → everyday price</td><td class="r">22</td><td class="pen">PD</td></tr>
+          <tr><td>Mon open</td><td>Week 4 deals on (lines 207–268)</td><td class="r">31</td><td class="pen">PD</td></tr>
+          <tr><td>Mon open</td><td>Mix-'n-match combos tested at till</td><td class="r">4</td><td class="pen">PD</td></tr>
+          <tr><td>Mon 2pm</td><td>Spot check: random 10 tickets</td><td class="r">10</td><td class="pen">PD</td></tr>
+        </table>
+      </div>
+      <figcaption><span class="mono">Price changes</span>Deals come off at close and go on at open, so there's never a morning where the shelf and the till disagree.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Restock rule · RTD chiller</span><span class="smp">SAMPLE</span></div>
+        <div class="fifo">
+          <span>Before</span><div class="row"><b class="new">BB 03/27</b><b class="new">BB 03/27</b><b class="old">BB 12/26</b><b class="old">BB 12/26</b></div>
+          <span class="arrow">↓ pull older stock forward, load new behind</span>
+          <span>After</span><div class="row"><b class="old">BB 12/26</b><b class="old">BB 12/26</b><b class="new">BB 03/27</b><b class="new">BB 03/27</b></div>
+        </div>
+        <p class="note-s">Left = front of shelf. Anything within 6 weeks of its best-before goes on the dated-stock list for the manager.</p>
+      </div>
+      <figcaption><span class="mono">FIFO</span>First in, first out on every restock, so dated stock gets flagged early rather than found late.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- 03 STOCK -->
+<section id="stock">
+  <div class="sec-head">
+    <div class="num">03</div>
+    <div>
+      <span class="mono" style="color:var(--muted)">Big Barrel · POSperfect inventory</span>
+      <h2 class="t">Stock accuracy, counted and corrected</h2>
+      <p>I ran stocktakes in POSperfect, comparing physical counts with on-hand figures and correcting variances, so that replenishment decisions were made on true numbers.</p>
+      <div class="split">
+        <div class="box"><span class="mono">What I did</span>
+          <ul>
+            <li>Created and ran stocktakes across 200+ product lines, recording count, unit cost, on-hand and variance</li>
+            <li>Reviewed sales reports by department, vendor and date range in Excel pivot tables, and recommended lower reorder quantities for slow sellers</li>
+            <li>Tightened the stock process: line-by-line invoice checks, a reorganised stockroom, section-by-section counts and same-day system updates</li>
+            <li>Followed a weekly duty-manager checklist covering signage, promotions, FIFO and paperwork</li>
+          </ul></div>
+        <div class="box why"><span class="mono">Why it matters for Buying &amp; Planning</span>
+          Buyers and Merchandise Planners both make their decisions from stock data. If on-hand is wrong, the order is wrong. Clean inventory records are the base of every replenishment and promotion forecast.</div>
+      </div>
+      <div class="chips"><span>Inventory management</span><span>Product data</span><span>Excel &amp; reporting</span><span>Accuracy</span></div>
+    </div>
+  </div>
+  <div class="feature">
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Stocktake listing · Doc ST-0412 · Aisle 3</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>SKU</th><th>Description</th><th class="r">Count</th><th class="r">On hand</th><th class="r">Var</th><th class="r">Unit cost</th><th class="r">Var $</th></tr>
+          <tr class="hl"><td>100231</td><td>Swell Vodka Premix Lemon 10pk</td><td class="r">22</td><td class="r">24</td><td class="r">−2</td><td class="r">$21.40</td><td class="r">−$42.80</td></tr><tr><td>100232</td><td>Swell Vodka Premix Raspberry 10pk</td><td class="r">18</td><td class="r">18</td><td class="r">0</td><td class="r">$21.40</td><td class="r">–</td></tr><tr class="hl"><td>200118</td><td>Harbour Bourbon &amp; Cola 18pk</td><td class="r">9</td><td class="r">10</td><td class="r">−1</td><td class="r">$38.50</td><td class="r">−$38.50</td></tr><tr class="hl"><td>300045</td><td>Ridgeline Single Malt 700ml</td><td class="r">6</td><td class="r">5</td><td class="r">+1</td><td class="r">$52.90</td><td class="r">+$52.90</td></tr><tr><td>300112</td><td>Kōwhai Dry Gin 1L</td><td class="r">11</td><td class="r">11</td><td class="r">0</td><td class="r">$39.60</td><td class="r">–</td></tr><tr class="hl"><td>400310</td><td>Bay Estate Sauv Blanc 750ml</td><td class="r">34</td><td class="r">36</td><td class="r">−2</td><td class="r">$9.20</td><td class="r">−$18.40</td></tr><tr class="hl"><td>400311</td><td>Bay Estate Pinot Gris 750ml</td><td class="r">20</td><td class="r">19</td><td class="r">+1</td><td class="r">$9.80</td><td class="r">+$9.80</td></tr><tr class="tot"><td colspan="6">Net variance, 7 lines</td><td class="r">−$37.00</td></tr>
+        </table>
+        <p class="note-s"><b>Notes:</b> Sauv Blanc −2 / Pinot Gris +1 traced to a mis-scan at the till; both recounted. Premix −2 checked against the last invoice before posting.</p>
+      </div>
+      <figcaption><span class="mono">Stocktake listing</span>A section count laid out the way POSperfect shows it: count against on-hand, variance in units and dollars, and a note on every line that moved.</figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Duty manager weekly checklist</span><span class="smp">SAMPLE</span></div>
+        <table class="mt grid7">
+          <tr><th>Task</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th></tr>
+          <tr><td>Promo signage up</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Promo list vs tickets</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>FIFO on restock</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Dated stock check</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Invoices scanned</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Online orders dispatched</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td><td class="off">–</td><td class="c">✓</td><td class="c">✓</td></tr>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:11px">
+          <span>Dated stock: 2 lines to manager (Wed)</span><span>Signed <span class="pen" style="font-size:20px">P. Dadigamuwa</span></span>
+        </div>
+      </div>
+      <figcaption><span class="mono">Weekly checklist</span>The routine behind accurate stock: promo signage, tickets, rotation, dated stock and paperwork, initialled on every shift I ran. Grey = not my shift.</figcaption>
+    </figure>
+  </div>
+  <div class="gallery" style="columns:3 280px">
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>New stocktake · header</span><span class="smp">SAMPLE</span></div>
+        <dl class="kv">
+          <dt>Store</dt><dd>Taradale</dd>
+          <dt>Document</dt><dd>ST-0412</dd>
+          <dt>Count date</dt><dd>Sun, after close</dd>
+          <dt>Scope</dt><dd>Aisle 3 · brown spirits &amp; wine</dd>
+          <dt>Method</dt><dd>Section by section, shelf then stockroom</dd>
+          <dt>Comment</dt><dd>Hold deliveries until posted. Update system same day.</dd>
+        </dl>
+      </div>
+      <figcaption><span class="mono">Stocktake set-up</span>Counting one section at a time, with deliveries held, so the count and the system describe the same moment.</figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Sales_4wk_pivot.xlsx</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Item</th><th class="r">Units 4wk</th><th class="r">Reorder</th><th>Suggest</th></tr>
+          <tr><td>Swell Vodka Premix 10pk</td><td class="r">88</td><td class="r">24</td><td class="ok">Keep</td></tr>
+          <tr><td>Harbour B&amp;C 18pk</td><td class="r">64</td><td class="r">20</td><td class="ok">Keep</td></tr>
+          <tr class="hl"><td>Ridgeline 12yo</td><td class="r">3</td><td class="r">6</td><td class="bad">Cut to 2</td></tr>
+          <tr class="hl"><td>Kōwhai Pink Gin</td><td class="r">2</td><td class="r">6</td><td class="bad">Cut to 1</td></tr>
+        </table>
+        <p class="note-s"><b>Range gap:</b> customers asking for a zero-sugar RTD we don't stock. Raised with the rep and store manager.</p>
+      </div>
+      <figcaption><span class="mono">Sales review</span>A pivot of four weeks' sales by item, used to suggest lower reorder quantities on slow lines and to flag a range gap.</figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Lines with a variance · by stocktake</span><span class="smp">ILLUSTRATIVE</span></div>
+        <div class="bars-wrap"><div class="bars" aria-label="Bar chart showing fewer variance lines in each later stocktake"><div style="height:100%"><span>Count 1</span></div><div style="height:72%"><span>Count 2</span></div><div style="height:48%"><span>Count 3</span></div><div style="height:30%"><span>Count 4</span></div></div></div>
+        <ol class="steps">
+          <li>Invoices checked line by line before posting</li>
+          <li>Stockroom reorganised to match shelf order</li>
+          <li>Section-by-section counts</li>
+          <li>System updated the same day</li>
+        </ol>
+        <p class="note-s">Shows the direction only. Variances fell over successive stocktakes after these changes.</p>
+      </div>
+      <figcaption><span class="mono">Process change</span>What I changed in the stock routine, and the trend it produced across later counts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 SUPPLIERS -->
+<section id="suppliers">
+  <div class="sec-head">
+    <div class="num">04</div>
+    <div>
+      <span class="mono" style="color:var(--muted)">Big Barrel · receiving &amp; supplier admin</span>
+      <h2 class="t">Supplier paperwork, checked line by line</h2>
+      <p>Every delivery was checked against its packing slip or invoice before it was posted. When something didn't match, I flagged it with the exact line, the issue and the quantity, so the warehouse could fix it with the supplier.</p>
+      <div class="split">
+        <div class="box"><span class="mono">What I did</span>
+          <ul>
+            <li>Received deliveries, ticked each line and signed off packing slips</li>
+            <li>Raised short deliveries and substitutions with suppliers and delivery parties before invoices were posted</li>
+            <li>Kept up with supplier updates: holiday delivery changes, allocations and dispatch notices</li>
+            <li>Read supplier deal sheets comparing cost, RRP and GP% across case-quantity tiers</li>
+          </ul></div>
+        <div class="box why"><span class="mono">Why it matters for Buying &amp; Planning</span>
+          Clean supplier records protect margin. A short-shipped carton that's still invoiced is money lost, and I've caught these and claimed the credits before they hit the margin.</div>
+      </div>
+      <div class="chips"><span>Supplier records</span><span>Supplier coordination</span><span>Merchandise administration</span><span>Margin awareness</span></div>
+    </div>
+  </div>
+  <div class="feature">
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Packing slip · goods received</span><span class="smp">SAMPLE</span></div>
+        <div class="slip">
+          <div class="top"><div><b>Coastline Beverage Co.</b><br>Delivery note DN-55810</div><div style="text-align:right">Deliver to: Taradale<br>Cartons: 41</div></div>
+          <table class="mt">
+            <tr><th>Ln</th><th>Product</th><th class="r">Qty</th><th>Rec'd</th></tr>
+            <tr><td>21</td><td>Swell Vodka Premix Lemon 10pk</td><td class="r">12</td><td class="t">✓</td></tr>
+            <tr><td>22</td><td>Swell Vodka Premix Raspberry 10pk</td><td class="r">12</td><td class="t">✓</td></tr>
+            <tr class="hl"><td>23</td><td>Harbour Bourbon &amp; Cola 18pk</td><td class="r">3</td><td class="t"><span class="circ">2</span></td></tr>
+            <tr><td>24</td><td>Harbour Bourbon &amp; Cola Zero 18pk</td><td class="r">6</td><td class="t">✓</td></tr>
+            <tr class="hl"><td>25</td><td>Harbour 7% 2×12pk cans</td><td class="r">3</td><td class="t" style="font-size:13px">sub: Zero 12pk ×3</td></tr>
+            <tr><td>26</td><td>Bay Estate Sauv Blanc 6×750ml</td><td class="r">5</td><td class="t">✓</td></tr>
+          </table>
+          <div class="sig"><span>Checked against invoice before posting</span><span class="stamp2">RECEIVED · PD</span></div>
+        </div>
+      </div>
+      <figcaption><span class="mono">Goods received</span>Every line ticked against what's physically on the pallet. Shortages are circled; substitutions are written in, not ignored.</figcaption>
+    </figure>
+    <div>
+      <div class="quote">// Flag 1: short delivery<br><b>"Line 23 – Bourbon &amp; Cola 18pk – charged 3, received 2. Others good to post."</b></div>
+      <figure tabindex="0" style="margin:12px 0 18px">
+        <div class="mock email">
+          <div class="mhead"><span>Email · to warehouse</span><span class="smp">SAMPLE</span></div>
+          <div class="hdr"><span>To</span>Warehouse admin<span>Subject</span>Invoice INV-90317 · line 23 short<span>From</span>Pragathi D, Duty Manager, Taradale</div>
+          <p>Hi team, today's delivery checked against INV-90317.</p>
+          <p><b>Line 23</b>, Bourbon &amp; Cola 18pk: charged 3, received 2. Please hold that line for a credit. All other lines good to post.</p>
+          <p>Thanks, Pragathi</p>
+        </div>
+        <figcaption><span class="mono">Short delivery</span>Raised before the invoice was posted, with the line number and quantity, so it could be credited cleanly.</figcaption>
+      </figure>
+      <div class="quote">// Flag 2: substitution<br><b>"Line 25 – 7% 2×12pk cans not received. Received 3 × Zero 12pk instead."</b></div>
+      <figure tabindex="0" style="margin:12px 0 0">
+        <div class="mock email">
+          <div class="mhead"><span>Email · to warehouse</span><span class="smp">SAMPLE</span></div>
+          <div class="hdr"><span>To</span>Warehouse admin<span>Subject</span>DN-55810 · wrong variant on line 25<span>From</span>Pragathi D, Duty Manager, Taradale</div>
+          <p><b>Line 25</b>, Harbour 7% 2×12pk cans: not received. We received 3 packs of Harbour Zero 12pk instead.</p>
+          <p>Can you confirm whether we keep the Zero (and invoice that SKU) or return it? Holding off on putting it on shelf until I hear back.</p>
+        </div>
+        <figcaption><span class="mono">Substitution</span>Wrong variant flagged so stock, invoice and shelf ticket all stay on the same product.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="gallery" style="columns:2 300px">
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Supplier deal sheet · case tiers</span><span class="smp">SAMPLE</span></div>
+        <p style="margin:0 0 6px;font-size:12px"><b>Harbour Bourbon &amp; Cola 18pk</b> · RRP $52.99 incl. GST ($46.08 ex)</p>
+        <table class="mt">
+          <tr><th>Order tier</th><th class="r">Cost ex GST</th><th class="r">GP $</th><th class="r">GP %</th></tr>
+          <tr><td>1–4 cases</td><td class="r">$38.50</td><td class="r">$7.58</td><td class="r">16.4%</td></tr><tr><td>5–9 cases</td><td class="r">$36.90</td><td class="r">$9.18</td><td class="r">19.9%</td></tr><tr><td>10+ cases</td><td class="r">$35.20</td><td class="r">$10.88</td><td class="r">23.6%</td></tr>
+        </table>
+        <p class="note-s">GP % = (RRP ex GST − cost) ÷ RRP ex GST. Useful when the rep offers a deeper tier: does the store sell enough to justify 10 cases?</p>
+      </div>
+      <figcaption><span class="mono">Margin</span>Reading a deal sheet the way a Buyer does: how cost and margin change as the order tier goes up.</figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Supplier notices · December</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Type</th><th>Notice</th><th>What I did</th></tr>
+          <tr><td>Holiday</td><td>No deliveries 25–26 Dec; order cut-off moves to Monday</td><td>Added to roster board; reminded admin</td></tr>
+          <tr><td>Allocation</td><td>Gift packs capped at 2 cases per store</td><td>Kept display stock, held back-up in stockroom</td></tr>
+          <tr><td>Dispatch</td><td>Order dispatched, ETA Thursday am</td><td>Planned receiving around the delivery</td></tr>
+        </table>
+      </div>
+      <figcaption><span class="mono">Supplier updates</span>Notices only help if someone acts on them before the delivery day.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 05 PRODUCT DATA -->
+<section id="product">
+  <div class="sec-head">
+    <div class="num">05</div>
+    <div>
+      <span class="mono" style="color:var(--muted)">Brandix Apparel Solutions · Sri Lanka · Nov 2023 – Apr 2025</span>
+      <h2 class="t">Concept to shelf: product data and supplier coordination</h2>
+      <p>At Brandix I worked on the front end of development for brands including Calvin Klein (PVH), Basic Resources and Harper Wilde. I took 30+ styles from first sample to bulk delivery and kept product data, trims and suppliers in step.</p>
+      <div class="split">
+        <div class="box"><span class="mono">What I did</span>
+          <ul>
+            <li>Created style codes and built Bills of Materials (BOMs) in the PLM system</li>
+            <li>Cross-checked every PLM-generated purchase order; labels and hang tags couldn't be ordered without my approval</li>
+            <li>Checked packaging specs (fibre content, care instructions, artwork dimensions) before sign-off</li>
+            <li>Compared quotes from 2–3 label suppliers in Excel and negotiated prices, MOQs and lead times where quotes were over target cost</li>
+            <li>Managed critical path calendars and an open-order tracker across 10+ trim and packaging suppliers</li>
+          </ul></div>
+        <div class="box why"><span class="mono">Why it matters for Buying &amp; Planning</span>
+          It's the same job from the supplier side: samples, specs, product data, cost and timelines. I already know what Buyers and Planners need from a supplier, and when to chase.</div>
+      </div>
+      <div class="chips"><span>Product samples</span><span>Product data</span><span>PLM / BOM</span><span>Purchase orders</span><span>Cost comparison</span><span>International brands</span></div>
+    </div>
+  </div>
+
+  <div class="flow" aria-label="Development workflow">
+    <span>Customer brief</span><em>→</em><span>Style code + BOM in PLM</span><em>→</em><span>Trim samples &amp; quotes</span><em>→</em><span>Spec &amp; artwork check</span><em>→</em><span>PO cross-check</span><em>→</em><span>Bulk, QC &amp; shipment samples</span>
+  </div>
+
+  <div class="gallery">
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>PLM · style properties</span><span class="smp">SAMPLE</span></div>
+        <div class="sc">
+          <div class="sketch" aria-hidden="true">
+            <svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"><path d="M14 4 L22 30 M56 4 L48 30"/><path d="M8 34 Q22 22 35 34 Q48 22 62 34 L62 50 L8 50 Z"/><path d="M8 50 L62 50 L62 58 L8 58 Z" stroke-dasharray="3 2"/></svg>
+          </div>
+          <dl class="kv">
+            <dt>Style</dt><dd>PD-BR-2041</dd>
+            <dt>Desc.</dt><dd>Seamless bralette, wire-free</dd>
+            <dt>Customer</dt><dd>Brand A · US intimates</dd>
+            <dt>Season</dt><dd>Fall</dd>
+            <dt>Sizes</dt><dd>XS–XL</dd>
+            <dt>Bulk</dt><dd>12,000 pcs</dd>
+          </dl>
+        </div>
+        <div class="swatches"><i style="background:#1d1d1d"></i><i style="background:#d9b9a0"></i><i style="background:#9a9a9a"></i><span style="font-size:10px;color:var(--muted);margin-left:4px">Black · Nude · Heather grey</span></div>
+      </div>
+      <figcaption><span class="mono">Tech pack</span>Setting up a new style: one code that every BOM line, PO and label then hangs off.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>PLM · Bill of Materials · PD-BR-2041</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Component</th><th>Placement</th><th>Supplier</th><th>Status</th></tr>
+          <tr><td>Woven main label</td><td>Centre back</td><td>Supplier B</td><td class="ok">Approved</td></tr>
+          <tr><td>Care label, printed satin</td><td>Left side seam</td><td>Supplier C</td><td class="ok">Approved</td></tr>
+          <tr class="hl"><td>Hang tag + swift tack</td><td>Centre back</td><td>Supplier D</td><td class="bad">Artwork v3</td></tr>
+          <tr class="hl"><td>Elastic 12mm, colour-matched</td><td>Underband</td><td>Supplier E</td><td class="bad">Lab dip</td></tr>
+          <tr><td>Polybag with warning print</td><td>Pack</td><td>Supplier F</td><td class="ok">Approved</td></tr>
+          <tr><td>Size sticker</td><td>Polybag</td><td>Supplier F</td><td class="ok">Approved</td></tr>
+        </table>
+      </div>
+      <figcaption><span class="mono">PLM · BOM</span>Every trim, where it goes, who supplies it and whether it's cleared. Two open items are what I'd be chasing that week.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Care &amp; content label · spec check</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>Check</th><th>Spec</th><th>Proof</th></tr>
+          <tr><td>Fibre content</td><td>88% Nylon, 12% Elastane</td><td class="ok">✓</td></tr>
+          <tr><td>Care symbols</td><td>Hand wash 30°, no bleach, line dry</td><td class="ok">✓</td></tr>
+          <tr><td>Country of origin</td><td>Made in Sri Lanka</td><td class="ok">✓</td></tr>
+          <tr><td>Size</td><td>30 × 50 mm</td><td class="ok">✓</td></tr>
+          <tr class="hl"><td>Languages</td><td>EN / FR (Canada)</td><td class="bad">FR missing</td></tr>
+        </table>
+        <p class="note-s">Proof returned to the supplier with the missing line marked. Not released for printing until corrected.</p>
+      </div>
+      <figcaption><span class="mono">Spec check</span>Checking a label proof against the tech pack before sign-off. A wrong label stops a whole shipment.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Label_Quotes_PD-BR-2041.xlsx</span><span class="smp">SAMPLE</span></div>
+        <p style="margin:0 0 6px;font-size:12px">Woven main label · 12,000 pcs · <b>target $0.045/pc</b></p>
+        <table class="mt">
+          <tr><th>Supplier</th><th class="r">Quote</th><th class="r">Revised</th><th class="r">MOQ</th><th class="r">Lead</th></tr>
+          <tr><td>Supplier A</td><td class="r">$0.052</td><td class="r bad">$0.047</td><td class="r">5,000</td><td class="r">14 d</td></tr>
+          <tr class="hl"><td>Supplier B</td><td class="r">$0.048</td><td class="r ok">$0.044</td><td class="r">10,000</td><td class="r">10 d</td></tr>
+          <tr><td>Supplier C</td><td class="r">$0.049</td><td class="r ok">$0.045</td><td class="r">3,000</td><td class="r">18 d</td></tr>
+        </table>
+        <p class="note-s"><b>Pick: Supplier B.</b> Under target after negotiation and the only one inside the 10-day lead time the critical path needs.</p>
+      </div>
+      <figcaption><span class="mono">Cost comparison</span>Comparing label quotes against target cost, then negotiating price, MOQ and lead time rather than price alone.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>PO cross-check · PO-24-0871</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>PO line</th><th class="r">PO qty</th><th>vs BOM</th><th>vs artwork</th><th>Decision</th></tr>
+          <tr><td>Main label</td><td class="r">12,480</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">Approve</td></tr>
+          <tr><td>Care label</td><td class="r">12,480</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">Approve</td></tr>
+          <tr class="hl"><td>Hang tag</td><td class="r">12,480</td><td class="ok">✓</td><td class="bad">v2 ≠ v3</td><td class="bad">Hold</td></tr>
+          <tr><td>Size sticker</td><td class="r">12,480</td><td class="ok">✓ ratio</td><td class="ok">✓</td><td class="ok">Approve</td></tr>
+        </table>
+        <p class="note-s">Qty = 12,000 + 4% allowance. Hang tag held until the PO points at approved artwork v3; merchant and supplier emailed.</p>
+      </div>
+      <figcaption><span class="mono">Purchase orders</span>POs came out of PLM automatically, but trims couldn't be ordered until I'd checked each line against the BOM and the approved artwork.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Critical path · PD-BR-2041 · weeks 1–16</span><span class="smp">SAMPLE</span></div>
+        <div class="gantt"><span></span><span class="wk">1</span><span class="wk">2</span><span class="wk">3</span><span class="wk">4</span><span class="wk">5</span><span class="wk">6</span><span class="wk">7</span><span class="wk">8</span><span class="wk">9</span><span class="wk">10</span><span class="wk">11</span><span class="wk">12</span><span class="wk">13</span><span class="wk">14</span><span class="wk">15</span><span class="wk">16</span><span class="lbl">Proto sample</span><span class="b done" style="grid-column:span 2"></span><span style="grid-column:span 14"></span><span class="lbl">Fit approval</span><span style="grid-column:span 2"></span><span class="b done" style="grid-column:span 2"></span><span style="grid-column:span 12"></span><span class="lbl">Trim sourcing</span><span style="grid-column:span 2"></span><span class="b done" style="grid-column:span 4"></span><span style="grid-column:span 10"></span><span class="lbl">Label quotes</span><span style="grid-column:span 3"></span><span class="b done" style="grid-column:span 2"></span><span style="grid-column:span 11"></span><span class="lbl">Size set</span><span style="grid-column:span 5"></span><span class="b " style="grid-column:span 2"></span><span style="grid-column:span 9"></span><span class="lbl">PP sample</span><span style="grid-column:span 7"></span><span class="b " style="grid-column:span 2"></span><span style="grid-column:span 7"></span><span class="lbl">Hang tag</span><span style="grid-column:span 6"></span><span class="b late" style="grid-column:span 3"></span><span style="grid-column:span 7"></span><span class="lbl">Bulk trims in</span><span style="grid-column:span 8"></span><span class="b " style="grid-column:span 2"></span><span style="grid-column:span 6"></span><span class="lbl">Production</span><span style="grid-column:span 10"></span><span class="b " style="grid-column:span 4"></span><span style="grid-column:span 2"></span><span class="lbl">Ex-factory</span><span style="grid-column:span 14"></span><span class="b " style="grid-column:span 2"></span></div>
+        <p class="note-s"><b class="bad">Orange:</b> hang tags running 4 days late. Chased daily and moved to air freight so bulk trims still landed before cut.</p>
+      </div>
+      <figcaption><span class="mono">Time &amp; action</span>The calendar that keeps a style on time. My job was to spot the late bar early and recover it.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Open order tracker · trims</span><span class="smp">SAMPLE</span></div>
+        <table class="mt">
+          <tr><th>PO</th><th>Supplier</th><th>Item</th><th>Due</th><th>Status</th></tr>
+          <tr><td>0871</td><td>B</td><td>Main label</td><td>Wk 9</td><td class="ok">In-house</td></tr>
+          <tr><td>0871</td><td>C</td><td>Care label</td><td>Wk 9</td><td class="ok">In-house</td></tr>
+          <tr class="hl"><td>0871</td><td>D</td><td>Hang tag</td><td>Wk 9</td><td class="bad">Late · chasing</td></tr>
+          <tr><td>0874</td><td>E</td><td>Elastic</td><td>Wk 10</td><td>Shipped</td></tr>
+          <tr><td>0880</td><td>F</td><td>Polybag</td><td>Wk 11</td><td>Confirmed</td></tr>
+        </table>
+      </div>
+      <figcaption><span class="mono">Supplier follow-up</span>One line per open trim order, so late deliveries get chased before they hold up production.</figcaption>
+    </figure>
+
+  </div>
+  <p class="mono" style="color:var(--muted);margin-top:14px">Original client files are confidential. These recreations use invented style numbers, suppliers and quantities. Happy to talk through how each one works at interview.</p>
+</section>
+
+<!-- 06 FORECAST & BUY PLAN -->
+<section id="forecast">
+  <div class="sec-head">
+    <div class="num">06</div>
+    <div>
+      <span class="mono" style="color:var(--muted)">Independent project · Excel &amp; Power Query · Dec 2026</span>
+      <h2 class="t">Forecast and buy plan: deciding how much to buy</h2>
+      <p>The sections above show a plan landing in store. This project is the step before it. I took 1.07 million real transactions from a UK online homewares retailer, built a 15-SKU dining range, tested four forecast methods, and turned the winner into order quantities and an open-to-buy.</p>
+      <div class="split">
+        <div class="box"><span class="mono">What I did</span>
+          <ul>
+            <li>Cleaned and combined 1M+ rows in Power Query into a 24-month sales history for 15 dining SKUs</li>
+            <li>Reviewed the range by SKU and colourway: sales fell 26% year on year and the top seller halved</li>
+            <li>Back-tested 4 forecast methods on a full year; a simple 3-month average was most accurate (32% MAPE)</li>
+            <li>Built order quantities from safety stock (95% service level), a 12-week lead time, case packs and MOQs</li>
+            <li>Overrode 3 SKUs with buyer judgement, cutting 600 units and NZ$1,114 from the system suggestion</li>
+          </ul></div>
+        <div class="box why"><span class="mono">Why it matters for Buying &amp; Planning</span>
+          Buyers and planners commit to stock months before it sells. Every forecast here ran high on a declining range, so the plan commits only 59% of open-to-buy and keeps 41% to chase the lines that sell. The formula gives the starting point; the Buyer and Planner make the call.</div>
+      </div>
+      <div class="chips"><span>Demand forecasting</span><span>Open-to-buy</span><span>Safety stock</span><span>MOQs &amp; case packs</span><span>Range review</span><span>Power Query</span></div>
+    </div>
+  </div>
+
+  <div class="tally t4" role="list">
+    <div role="listitem"><strong style="color:var(--signal)">−26%</strong><span>range sales, year on year</span></div>
+    <div role="listitem"><strong>32%</strong><span>error of the best forecast</span></div>
+    <div role="listitem"><strong>NZ$17.4k</strong><span>final buy at cost</span></div>
+    <div role="listitem"><strong>59%</strong><span>of open-to-buy committed</span></div>
+  </div>
+
+  <div class="flow" aria-label="Project workflow">
+    <span>1.07M rows cleaned</span><em>→</em><span>15 SKUs × 24 months</span><em>→</em><span>Range review</span><em>→</em><span>4 forecasts back-tested</span><em>→</em><span>Safety stock &amp; order qty</span><em>→</em><span>Buyer overrides</span><em>→</em><span>Open-to-buy</span>
+  </div>
+
+  <div class="gallery">
+
+    <figure tabindex="0">
+      <div class="mock fig-img"><img src="monthly-units.png" alt="Line chart of monthly units for the 15-SKU dining range, Dec 2009 to Nov 2011, peaking in April 2010 and lower through Year 2" loading="lazy"></div>
+      <figcaption><span class="mono">Range trend</span>Sales fell 26% year on year, with no Christmas peak: this retailer's wholesale customers buy ahead of the season.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock fig-img"><img src="yoy-by-sku.png" alt="Column chart of year-on-year change by SKU: 13 of 15 lines fell; the Small Glass Sundae Dish grew 137% and the Vintage Billboard Mug 19%" loading="lazy"></div>
+      <figcaption><span class="mono">Range review</span>13 of 15 lines fell. The top seller halved; blue held up best, pink and green plates fell fastest.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock fig-img"><img src="forecast-error.png" alt="Column chart of forecast error by method: Naive 57%, 12-month average 50%, 3-month average 32%, Seasonal 42%" loading="lazy"></div>
+      <figcaption><span class="mono">Forecast test</span>A 3-month average beat the seasonal model. Every method over-forecast, so the plan buys shallow and tops up later.</figcaption>
+    </figure>
+
+    <figure tabindex="0">
+      <div class="mock">
+        <div class="mhead"><span>Buy plan · buyer overrides</span><span class="smp">REAL DATA</span></div>
+        <table class="mt">
+          <thead><tr><th>SKU</th><th class="r">System</th><th class="r">Final</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>Blue Spotty Plate</td><td class="r">432</td><td class="r bad">48</td><td>Sales collapsed to 4 a month: MOQ only</td></tr>
+            <tr class="hl"><td>Sundae Dish</td><td class="r">240</td><td class="r bad">96</td><td>Growing but erratic: test buy</td></tr>
+            <tr class="hl"><td>Green Spotty Plate</td><td class="r">252</td><td class="r bad">180</td><td>Weakest colour (−36%): trim</td></tr>
+            <tr><td>Other 12 SKUs</td><td class="r">10,656</td><td class="r">10,656</td><td>System quantity kept</td></tr>
+            <tr class="tot"><td>Total units</td><td class="r">11,580</td><td class="r">10,980</td><td>−600 units · −NZ$1,114 at cost</td></tr>
+          </tbody>
+        </table>
+        <p class="note-s">Open-to-buy Dec 2011 – May 2012: NZ$29,710 · this buy NZ$17,447 (59%) · kept for top-ups NZ$12,262 (41%).</p>
+      </div>
+      <figcaption><span class="mono">Buyer judgement</span>Safety stock was based on last year's swings, so collapsing lines were over-covered. Three SKUs cut before ordering.</figcaption>
+    </figure>
+
+  </div>
+
+  <div class="cta-row">
+    <a class="cta" href="Dining_Forecast_BuyPlan.pdf" target="_blank" rel="noopener">View the 5-slide summary (PDF)</a>
+    <a class="cta alt" href="https://docs.google.com/spreadsheets/d/1tJ3_dw3Kaor0We-g9Akxq18MD5hFPY9l/edit?usp=sharing" target="_blank" rel="noopener">Open the Excel model</a>
+  </div>
+  <p class="mono" style="color:var(--muted);margin-top:14px">Unlike the recreations above, this project uses real public data: UCI Online Retail II (Chen, 2012, CC BY 4.0). Costs, lead times and stock levels are my assumptions, so dollar figures are illustrative. Not affiliated with any retailer.</p>
+</section>
+
+<!-- 07 ROLE FIT -->
+<section id="fit">
+  <div class="sec-head">
+    <div class="num">07</div>
+    <div>
+      <h2 class="t">How this maps to Buyer and Merchandise Planner roles</h2>
+      <p>A Buyer balances big branded suppliers with private label sourced direct from the factory, while protecting margin and getting the range right. My experience sits on both sides of that: supplier-side product development and sourcing at Brandix, and branded supplier relationships and trading in NZ retail. Target cost, MOQs, lead times, margin and range decisions work the same way across categories.</p>
+      <p>A Merchandise Planner turns that category strategy into forecasts, stock plans and open-to-buy budgets, then manages the plan week by week to protect sales, margin and availability. My forecasting project and my weekly sales and stock work in NZ retail map directly to that.</p>
+    </div>
+  </div>
+  <table class="map">
+    <thead><tr><th style="width:38%">The role asks for</th><th>Where you can see it</th></tr></thead>
+    <tbody>
+      <tr><td>Source private label direct from the factory</td><td>Worked directly with 10+ trim and packaging suppliers at Brandix; compared quotes against target cost, negotiated MOQs, lead times and delivery schedules, and set up a new supplier. <a href="#product">05</a></td></tr>
+      <tr><td>Manage branded suppliers alongside private label</td><td>Lion, Asahi, Suntory Oceania, Hancock and Mission reps in NZ on launches, deals and promotions; day-to-day contact for overseas brand customers at Brandix. <a href="#suppliers">04</a> · <a href="#promotions">01</a></td></tr>
+      <tr><td>Protect margin and commercial results</td><td>Deal sheets read for cost, GP $ and GP % across case tiers; most revised label quotes came in at or under target cost; short deliveries caught and credited before invoices were posted. <a href="#suppliers">04</a> · <a href="#product">05</a></td></tr>
+      <tr><td>Build and manage the range</td><td>Sales pivots used to recommend reorder cuts and spot a range gap that was then ranged; new product launches supported with supplier reps; a 15-SKU range reviewed by line and colourway. <a href="#stock">03</a> · <a href="#promotions">01</a> · <a href="#forecast">06</a></td></tr>
+      <tr><td>Forecast demand and plan the buy</td><td>Back-tested 4 forecast methods on 24 months of real sales; built safety stock, MOQ-rounded order quantities and a season open-to-buy, then applied buyer overrides. <a href="#forecast">06</a></td></tr>
+      <tr><td>Monitor trading and respond to risks and opportunities</td><td>Compared weekly sales against last week and last year in NZ retail, flagged slow-selling and overstocked lines, set reorder quantities and min/max levels, and reduced reorders on low sellers. <a href="#stock">03</a></td></tr>
+      <tr><td>Plan stock by season, size and cost</td><td>Worked with size ratios on bulk orders, seasonal line and range sheets, and costings against target price and margin for 30+ styles at Brandix. <a href="#product">05</a></td></tr>
+      <tr><td>Manage orders, lead times and critical paths</td><td>Approved 50+ system-generated POs a week; ran critical path calendars and an open-order tracker for 30+ styles with bulk orders of 10,000+ pieces each. <a href="#product">05</a></td></tr>
+      <tr><td>Make sure the plan lands in store</td><td>Weekly promo, ticket and POS price checks; stocktake variances investigated and corrected. <a href="#promotions">01</a> · <a href="#range">02</a> · <a href="#stock">03</a></td></tr>
+      <tr><td>Buying, planning and procurement systems</td><td>PLM daily at Brandix for styles, BOMs and system-generated POs; POSperfect and nopCommerce in NZ retail; SAP Learning course badge in SAP S/4HANA Sourcing &amp; Procurement – Innovations (Dec 2026, <a href="https://badger.learning.sap.com/verify/xolec-sebyk-tohid-kados-sekih" target="_blank" rel="noopener">verify</a>). <a href="#product">05</a> · <a href="#stock">03</a></td></tr>
+      <tr><td>Confidence in Excel</td><td>Advanced Excel (pivot tables, VLOOKUP, SUMIFS), Power Query for 1M+ row datasets, supplier quote comparisons against target cost, stock and sales reporting. <a href="#stock">03</a> · <a href="#product">05</a> · <a href="#forecast">06</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <h2>Let's talk about the range.</h2>
+  <p>Pragathi Dadigamuwa · Auckland · <a href="mailto:pragathidadigamuwa15@gmail.com">pragathidadigamuwa15@gmail.com</a> · <a href="tel:+64225446236">+64 22 544 6236</a> · <a href="https://www.linkedin.com/in/pragathi-dadigamuwa" target="_blank" rel="noopener">LinkedIn</a></p>
+  <p class="note">Every exhibit in sections 01–05 is a hypothetical recreation, built to show tasks I carried out at Big Barrel Taradale and Brandix Apparel Solutions. Real employers and customer brands (such as Calvin Klein (PVH), Basic Resources and Harper Wilde) are named only to describe my experience. Product and supplier names such as Harbour, Swell, Kōwhai, Ridgeline, Bay Estate and Coastline are invented, as are all prices, quantities, document and PO numbers. No employer, customer or supplier documents or photos are reproduced, and this portfolio is not affiliated with or endorsed by any company named. Section 06 uses the public UCI Online Retail II dataset (CC BY 4.0); its costs, lead times and stock levels are assumptions.</p>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged example">
+  <button type="button" id="lbClose">Close ✕</button>
+  <div class="panel" id="lbPanel"></div>
+  <p id="lbCap"></p>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),panel=document.getElementById('lbPanel'),cap=document.getElementById('lbCap'),last=null;
+  function open(f){var m=f.querySelector('.mock');if(!m)return;last=f;panel.innerHTML='';panel.appendChild(m.cloneNode(true));
+    var c=f.querySelector('figcaption'),l=c&&c.querySelector('.mono');cap.textContent=c?(l?l.textContent+' · '+c.textContent.slice(l.textContent.length):c.textContent):'';lb.classList.add('open');document.getElementById('lbClose').focus();}
+  function close(){lb.classList.remove('open');panel.innerHTML='';if(last)last.focus();}
+  document.querySelectorAll('main figure').forEach(function(f){
+    f.addEventListener('click',function(){open(f)});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+  var links=[].slice.call(document.querySelectorAll('.bar nav a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
